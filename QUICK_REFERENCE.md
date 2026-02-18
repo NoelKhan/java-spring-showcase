@@ -41,6 +41,7 @@ java-spring-showcase/
 ## ✅ What's Complete
 
 ### Documentation
+
 - ✅ Main README with 10 application descriptions
 - ✅ Task Management detailed README
 - ✅ PROJECT_SUMMARY with full status
@@ -49,6 +50,7 @@ java-spring-showcase/
 - ✅ Database schema documentation
 
 ### Task Management - Backend Foundation (15%)
+
 - ✅ Maven `pom.xml` with all dependencies
 - ✅ Spring Boot `application.yml` configuration
 - ✅ Main application class with annotations
@@ -73,17 +75,20 @@ java-spring-showcase/
 **Total Backend:** ~40 hours remaining
 
 ### Frontend Application - 16 hours
+
 - React + TypeScript setup
 - Pages and components
 - API integration
 - WebSocket for real-time
 
 ### Other 9 Applications - Not Started
+
 - Each estimated at 1-4 weeks depending on complexity
 
 ## 🚀 Quick Commands
 
 ### Start Task Management (Docker)
+
 ```bash
 cd java-spring-showcase/02-task-management
 cp .env.example .env
@@ -91,6 +96,7 @@ docker-compose up -d
 ```
 
 ### Access Services
+
 - Backend API: http://localhost:8080
 - Swagger Docs: http://localhost:8080/swagger-ui.html
 - Frontend: http://localhost:3000 (when built)
@@ -98,6 +104,7 @@ docker-compose up -d
 - Redis: localhost:6379
 
 ### Development Mode
+
 ```bash
 # Backend
 cd backend
@@ -135,6 +142,7 @@ npm run dev
 ## 📝 Key Technologies Demonstrated
 
 ### Task Management System Shows:
+
 - ✅ JPA Entity relationships (One-to-Many, Many-to-Many)
 - ✅ Spring Boot 3.x configuration
 - ✅ JWT authentication setup
@@ -147,6 +155,7 @@ npm run dev
 - ⏳ Role-based access control (in progress)
 
 ### Full Showcase Will Demonstrate:
+
 - Microservices architecture
 - Service discovery & API Gateway
 - Event-driven architecture

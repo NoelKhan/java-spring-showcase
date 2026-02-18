@@ -28,6 +28,7 @@ This is a production-ready task management system that allows teams to collabora
 ## 📋 Features
 
 ### User Management
+
 - ✅ User registration and login
 - ✅ JWT-based authentication
 - ✅ Role-based access control (Admin, Manager, User)
@@ -35,6 +36,7 @@ This is a production-ready task management system that allows teams to collabora
 - ✅ Password reset functionality
 
 ### Task Management
+
 - ✅ Create, read, update, delete tasks
 - ✅ Assign tasks to users
 - ✅ Set priorities (High, Medium, Low)
@@ -45,6 +47,7 @@ This is a production-ready task management system that allows teams to collabora
 - ✅ Task comments and discussions
 
 ### Project Management
+
 - ✅ Create and manage projects
 - ✅ Project members and roles
 - ✅ Project dashboard
@@ -52,18 +55,21 @@ This is a production-ready task management system that allows teams to collabora
 - ✅ Timeline view
 
 ### Real-time Features
+
 - ✅ Live task updates via WebSocket
 - ✅ Real-time notifications
 - ✅ Online user presence
 - ✅ Collaborative editing indicators
 
 ### Search & Filter
+
 - ✅ Advanced task search
 - ✅ Filter by status, priority, assignee
 - ✅ Sort by various criteria
 - ✅ Saved filters
 
 ### Analytics
+
 - ✅ Task completion statistics
 - ✅ User productivity metrics
 - ✅ Project progress charts
@@ -72,6 +78,7 @@ This is a production-ready task management system that allows teams to collabora
 ## 🛠️ Technology Stack
 
 ### Backend
+
 - **Java 17**
 - **Spring Boot 3.2.0**
 - **Spring Security + JWT**
@@ -84,6 +91,7 @@ This is a production-ready task management system that allows teams to collabora
 - **Maven**
 
 ### Frontend
+
 - **React 18**
 - **TypeScript**
 - **Vite**
@@ -97,6 +105,7 @@ This is a production-ready task management system that allows teams to collabora
 - **Zod** (validation)
 
 ### DevOps
+
 - **Docker & Docker Compose**
 - **GitHub Actions** (CI/CD)
 - **Nginx** (reverse proxy)
@@ -147,6 +156,7 @@ This is a production-ready task management system that allows teams to collabora
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Java 17 or higher
 - Node.js 18 or higher
 - Docker & Docker Compose
@@ -170,6 +180,7 @@ docker-compose logs -f
 ```
 
 Application will be available at:
+
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:8080
 - API Docs: http://localhost:8080/swagger-ui.html
@@ -433,6 +444,7 @@ VITE_WS_URL=ws://localhost:8080/ws
 ## 🤝 Contributing
 
 This is a learning project. Feel free to:
+
 - Add new features
 - Improve performance
 - Fix bugs

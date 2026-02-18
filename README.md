@@ -9,6 +9,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ## 📚 Applications Included
 
 ### 1. **E-Commerce Microservices Platform** 🛒
+
 **Status:** Ready to build  
 **Complexity:** Advanced  
 **Focus:** Microservices Architecture
@@ -43,6 +44,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 2. **Task Management System** ✅
+
 **Status:** Ready to build  
 **Complexity:** Intermediate  
 **Focus:** Full-Stack CRUD Application
@@ -69,6 +71,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 3. **Real-Time Chat Application** 💬
+
 **Status:** Ready to build  
 **Complexity:** Intermediate  
 **Focus:** WebSocket & Real-time Communication
@@ -96,6 +99,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 4. **RESTful API with Advanced Security** 🔐
+
 **Status:** Ready to build  
 **Complexity:** Advanced  
 **Focus:** Security & API Development
@@ -124,6 +128,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 5. **Banking Transaction System** 💰
+
 **Status:** Ready to build  
 **Complexity:** Advanced  
 **Focus:** Transactions & Data Integrity
@@ -151,6 +156,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 6. **Blog/CMS Platform** 📝
+
 **Status:** Ready to build  
 **Complexity:** Intermediate  
 **Focus:** Content Management
@@ -178,6 +184,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 7. **Inventory Management System** 📦
+
 **Status:** Ready to build  
 **Complexity:** Intermediate  
 **Focus:** Business Logic & Reporting
@@ -205,6 +212,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 8. **Job Portal Application** 💼
+
 **Status:** Ready to build  
 **Complexity:** Intermediate  
 **Focus:** Search & Matching Algorithms
@@ -232,6 +240,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 9. **Hotel Booking System** 🏨
+
 **Status:** Ready to build  
 **Complexity:** Advanced  
 **Focus:** Reservation & Booking Logic
@@ -259,6 +268,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 ---
 
 ### 10. **Learning Management System (LMS)** 🎓
+
 **Status:** Ready to build  
 **Complexity:** Advanced  
 **Focus:** Educational Platform
@@ -290,6 +300,7 @@ This project showcases advanced Java/Spring Boot development skills through mult
 All applications will leverage:
 
 ### Backend
+
 - **Java 17+**
 - **Spring Boot 3.x**
 - **Spring Security**
@@ -300,18 +311,21 @@ All applications will leverage:
 - **Lombok**
 
 ### Databases
+
 - **PostgreSQL** - Primary relational DB
 - **MongoDB** - Document storage
 - **Redis** - Caching
 - **H2** - Testing
 
 ### Frontend
+
 - **React + TypeScript**
 - **Angular** (alternative)
 - **Thymeleaf** (server-side)
 - **Bootstrap/Material-UI**
 
 ### DevOps & Tools
+
 - **Docker & Docker Compose**
 - **Kubernetes** (K8s)
 - **Jenkins/GitHub Actions** (CI/CD)
@@ -320,6 +334,7 @@ All applications will leverage:
 - **ELK Stack** (logging)
 
 ### Testing
+
 - **JUnit 5**
 - **Mockito**
 - **TestContainers**
@@ -389,6 +404,7 @@ java-spring-showcase/
 ## 🚀 Getting Started
 
 Each application will have its own:
+
 - `README.md` - Setup and run instructions
 - `ARCHITECTURE.md` - System design documentation
 - `API_DOCS.md` - API endpoints documentation
@@ -402,6 +418,7 @@ Each application will have its own:
 By building these applications, you'll demonstrate expertise in:
 
 1. **Microservices Architecture**
+
    - Service decomposition
    - Inter-service communication
    - API Gateway pattern
@@ -409,6 +426,7 @@ By building these applications, you'll demonstrate expertise in:
    - Circuit breakers
 
 2. **Security**
+
    - Authentication & Authorization
    - JWT & OAuth2
    - Role-based access control
@@ -416,6 +434,7 @@ By building these applications, you'll demonstrate expertise in:
    - Security best practices
 
 3. **Database Management**
+
    - JPA & Hibernate
    - Database optimization
    - Transactions
@@ -423,12 +442,14 @@ By building these applications, you'll demonstrate expertise in:
    - Migration tools (Flyway/Liquibase)
 
 4. **Real-time Features**
+
    - WebSocket implementation
    - Server-Sent Events (SSE)
    - Real-time notifications
    - Event-driven architecture
 
 5. **DevOps & Deployment**
+
    - Containerization (Docker)
    - Orchestration (Kubernetes)
    - CI/CD pipelines
@@ -436,6 +457,7 @@ By building these applications, you'll demonstrate expertise in:
    - Cloud deployment (AWS/Azure)
 
 6. **Testing**
+
    - Unit testing
    - Integration testing
    - API testing
@@ -443,6 +465,7 @@ By building these applications, you'll demonstrate expertise in:
    - Test-driven development (TDD)
 
 7. **Best Practices**
+
    - Clean code principles
    - SOLID principles
    - Design patterns
@@ -482,6 +505,7 @@ By building these applications, you'll demonstrate expertise in:
 ## 🤝 Contributing
 
 Each application is designed to be portfolio-ready and can be:
+
 - Deployed to cloud platforms
 - Showcased in interviews
 - Extended with additional features
