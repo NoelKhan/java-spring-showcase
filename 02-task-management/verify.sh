@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Task Management System - Verification Script
 # This script verifies the project setup without requiring Maven or Docker
