@@ -2,13 +2,13 @@
 #Supporting Python tools for Java Spring projects
 
 #Testing support
-pytest>=7.4.0
+pytest>=7.4.4
 
 #API testing
-requests>=2.31.0
+requests>=2.34.2
 
 #Data validation
-pyyaml>=6.0
+pyyaml>=6.0.4
 
 #Utilities
-python-dotenv>=1.0.0
+python-dotenv>=1.2.4
