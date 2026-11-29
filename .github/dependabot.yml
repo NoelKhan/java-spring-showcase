@@ -56,3 +56,5 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      # The maven image tag carries the JDK (eclipse-temurin-21): upgrade it with the code.
+      - dependency-name: 'maven'
