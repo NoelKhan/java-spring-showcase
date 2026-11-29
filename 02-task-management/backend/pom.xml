@@ -138,7 +138,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <!-- 2.8.x is the line for Spring Boot 3.5 (3.x needs Boot 4) -->
+            <!-- 2.x is the line for Spring Boot 3 (3.x needs Boot 4) -->
             <version>2.10.1</version>
         </dependency>
 
