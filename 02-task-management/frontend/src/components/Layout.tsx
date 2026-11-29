@@ -1,5 +1,5 @@
 import { Outlet, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth';
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -22,10 +22,7 @@ export default function Layout() {
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-gray-700">{user?.fullName}</span>
-              <button
-                onClick={logout}
-                className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
-              >
+              <button onClick={logout} className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
                 Logout
               </button>
             </div>
