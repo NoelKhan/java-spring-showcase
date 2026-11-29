@@ -371,7 +371,7 @@ brew install node
 ### **1. Start Databases:**
 
 ```bash
-cd /Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management
+cd Self-made/java-spring-showcase/02-task-management
 docker-compose up -d postgres redis
 ```
 

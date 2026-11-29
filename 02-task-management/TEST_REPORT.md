@@ -4,7 +4,7 @@
 
 **Date:** November 26, 2025  
 **Project:** Java Spring Boot Task Management System  
-**Location:** `/Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management/`
+**Location:** `Self-made/java-spring-showcase/02-task-management/`
 
 ---
 
@@ -137,7 +137,7 @@ brew install maven
 **Run Test:**
 
 ```bash
-cd /Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management/backend
+cd Self-made/java-spring-showcase/02-task-management/backend
 mvn clean compile
 ```
 
@@ -154,7 +154,7 @@ BUILD SUCCESS
 **Run Test:**
 
 ```bash
-cd /Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management
+cd Self-made/java-spring-showcase/02-task-management
 docker-compose up -d postgres redis
 ```
 
@@ -214,7 +214,7 @@ PONG
 **Run Test:**
 
 ```bash
-cd /Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management/backend
+cd Self-made/java-spring-showcase/02-task-management/backend
 mvn clean package -DskipTests
 ```
 
@@ -270,7 +270,7 @@ brew install maven
 docker ps
 
 # 4. Start the databases
-cd /Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management
+cd Self-made/java-spring-showcase/02-task-management
 docker-compose up -d postgres redis
 
 # 5. Compile the code

@@ -4,7 +4,7 @@
 
 **Date:** November 26, 2025  
 **Project:** Task Management System  
-**Location:** `/Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management/`
+**Location:** `Self-made/java-spring-showcase/02-task-management/`
 
 ---
 
@@ -161,7 +161,7 @@ Overall Status: ✅ PASS (90% - Excellent!)
 3. **Start Databases** (2 minutes)
 
    ```bash
-   cd /Users/noelkhan/Downloads/Self-made/java-spring-showcase/02-task-management
+   cd Self-made/java-spring-showcase/02-task-management
    docker-compose up -d postgres redis
    ```
 
