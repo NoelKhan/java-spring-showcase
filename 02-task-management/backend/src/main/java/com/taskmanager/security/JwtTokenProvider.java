@@ -1,5 +1,6 @@
 package com.taskmanager.security;
 
+import com.taskmanager.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -76,7 +77,10 @@ public class JwtTokenProvider {
     }
     
     public Boolean validateToken(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
+        // Tokens are issued for the account's email (see AuthService), which is also what
+        // UserDetailsServiceImpl looks accounts up by; getUsername() is the display handle.
+        final String subject = extractUsername(token);
+        final String expected = userDetails instanceof User user ? user.getEmail() : userDetails.getUsername();
+        return subject.equals(expected) && !isTokenExpired(token);
     }
 }

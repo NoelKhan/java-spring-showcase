@@ -77,7 +77,7 @@ public class CommentService {
     public List<CommentResponse> getRecentCommentsByTaskId(Long taskId, int hours) {
         log.debug("Fetching recent comments for task id: {} since {} hours", taskId, hours);
         LocalDateTime since = LocalDateTime.now().minusHours(hours);
-        return commentRepository.findRecentCommentsByUser(taskId, since).stream()
+        return commentRepository.findRecentCommentsByTaskId(taskId, since).stream()
                 .map(this::mapToCommentResponse)
                 .collect(Collectors.toList());
     }

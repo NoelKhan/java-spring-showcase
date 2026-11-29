@@ -14,7 +14,8 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     
     List<Comment> findByTaskId(Long taskId);
     
-    List<Comment> findByAuthorId(Long authorId);
+    @Query("SELECT c FROM Comment c WHERE c.user.id = :authorId")
+    List<Comment> findByAuthorId(@Param("authorId") Long authorId);
     
     @Query("SELECT c FROM Comment c WHERE c.task.id = :taskId ORDER BY c.createdAt DESC")
     List<Comment> findByTaskIdOrderByCreatedAtDesc(@Param("taskId") Long taskId);
@@ -22,7 +23,7 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     @Query("SELECT c FROM Comment c WHERE c.task.id = :taskId ORDER BY c.createdAt ASC")
     List<Comment> findByTaskIdOrderByCreatedAtAsc(@Param("taskId") Long taskId);
     
-    @Query("SELECT c FROM Comment c WHERE c.author.id = :userId AND c.createdAt >= :since")
+    @Query("SELECT c FROM Comment c WHERE c.user.id = :userId AND c.createdAt >= :since")
     List<Comment> findRecentCommentsByUser(@Param("userId") Long userId, 
                                            @Param("since") LocalDateTime since);
     
@@ -39,6 +40,6 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     @Query("SELECT COUNT(c) FROM Comment c WHERE c.task.id = :taskId")
     Long countCommentsByTaskId(@Param("taskId") Long taskId);
     
-    @Query("SELECT COUNT(c) FROM Comment c WHERE c.author.id = :userId")
+    @Query("SELECT COUNT(c) FROM Comment c WHERE c.user.id = :userId")
     Long countByAuthorId(@Param("userId") Long userId);
 }

@@ -225,11 +225,9 @@ public class ProjectService {
                 .build();
     }
     
+    @Transactional(readOnly = true)
     public List<ProjectResponse> getOverdueProjects() {
-        return projectRepository.findAll().stream()
-                .filter(p -> p.getEndDate() != null && 
-                            p.getEndDate().isBefore(java.time.LocalDate.now()) &&
-                            p.getStatus() != Project.ProjectStatus.COMPLETED)
+        return projectRepository.findOverdueProjects(java.time.LocalDate.now()).stream()
                 .map(this::mapToProjectResponse)
                 .collect(Collectors.toList());
     }

@@ -88,6 +88,11 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
         </dependency>
+        <!-- Flyway 10+ keeps each database's support in its own module -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
 
         <!-- JWT -->
         <dependency>
@@ -133,7 +138,8 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.6.0</version>
+            <!-- 2.8.x is the line for Spring Boot 3.5 (3.x needs Boot 4) -->
+            <version>2.8.9</version>
         </dependency>
 
         <!-- Apache Commons -->

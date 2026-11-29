@@ -21,7 +21,7 @@ public interface AttachmentRepository extends JpaRepository<Attachment, Long> {
     @Query("SELECT a FROM Attachment a WHERE a.task.project.id = :projectId")
     List<Attachment> findByProjectId(@Param("projectId") Long projectId);
     
-    @Query("SELECT a FROM Attachment a WHERE LOWER(a.fileName) LIKE LOWER(CONCAT('%', :extension, '%'))")
+    @Query("SELECT a FROM Attachment a WHERE LOWER(a.filename) LIKE LOWER(CONCAT('%', :extension, '%'))")
     List<Attachment> findByFileExtension(@Param("extension") String extension);
     
     @Query("SELECT COUNT(a) FROM Attachment a WHERE a.task.id = :taskId")

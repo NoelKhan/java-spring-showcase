@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -28,9 +28,9 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
            "OR LOWER(p.description) LIKE LOWER(CONCAT('%', :searchTerm, '%'))")
     List<Project> searchProjects(@Param("searchTerm") String searchTerm);
     
-    @Query("SELECT p FROM Project p WHERE p.dueDate BETWEEN :startDate AND :endDate")
-    List<Project> findProjectsDueBetween(@Param("startDate") LocalDateTime startDate, 
-                                         @Param("endDate") LocalDateTime endDate);
+    @Query("SELECT p FROM Project p WHERE p.endDate BETWEEN :startDate AND :endDate")
+    List<Project> findProjectsDueBetween(@Param("startDate") LocalDate startDate, 
+                                         @Param("endDate") LocalDate endDate);
     
     @Query("SELECT p FROM Project p WHERE p.status = :status AND p.owner.id = :userId")
     List<Project> findByStatusAndOwnerId(@Param("status") ProjectStatus status, 
@@ -39,6 +39,6 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     @Query("SELECT COUNT(p) FROM Project p WHERE p.status = :status")
     Long countByStatus(@Param("status") ProjectStatus status);
     
-    @Query("SELECT p FROM Project p WHERE p.dueDate < :now AND p.status != 'COMPLETED'")
-    List<Project> findOverdueProjects(@Param("now") LocalDateTime now);
+    @Query("SELECT p FROM Project p WHERE p.endDate < :today AND p.status != 'COMPLETED'")
+    List<Project> findOverdueProjects(@Param("today") LocalDate today);
 }
