@@ -78,7 +78,6 @@ export interface RegisterRequest {
   email: string;
   password: string;
   fullName: string;
-  role?: 'USER' | 'MANAGER' | 'ADMIN';
 }
 
 export interface TaskRequest {

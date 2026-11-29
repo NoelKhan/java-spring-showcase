@@ -53,7 +53,9 @@ public class AuthService {
         user.setFirstName(request.getFullName() != null ? request.getFullName().split(" ")[0] : null);
         user.setLastName(request.getFullName() != null && request.getFullName().contains(" ") 
             ? request.getFullName().substring(request.getFullName().indexOf(" ") + 1) : null);
-        user.setRole(request.getRole());
+        // Roles are never taken from the request. The first account bootstraps the
+        // installation as admin; an admin can change other users' roles afterwards.
+        user.setRole(userRepository.count() == 0 ? User.Role.ADMIN : User.Role.USER);
         user.setActive(true);
         
         user = userRepository.save(user);

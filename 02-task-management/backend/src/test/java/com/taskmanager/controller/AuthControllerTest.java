@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.taskmanager.dto.request.LoginRequest;
 import com.taskmanager.dto.request.RegisterRequest;
 import com.taskmanager.dto.response.AuthResponse;
-import com.taskmanager.entity.User;
 import com.taskmanager.security.JwtTokenProvider;
 import com.taskmanager.service.AuthService;
 import org.junit.jupiter.api.Test;
@@ -48,7 +47,6 @@ class AuthControllerTest {
         request.setEmail("test@example.com");
         request.setPassword("password123");
         request.setFullName("Test User");
-        request.setRole(User.Role.USER);
         
         AuthResponse response = AuthResponse.builder()
                 .token("jwt-token")

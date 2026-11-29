@@ -1,6 +1,5 @@
 package com.taskmanager.dto.request;
 
-import com.taskmanager.entity.User;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -28,6 +27,4 @@ public class RegisterRequest {
     @NotBlank(message = "Full name is required")
     @Size(max = 100, message = "Full name must not exceed 100 characters")
     private String fullName;
-    
-    private User.Role role = User.Role.USER; // Default role
-}
+    }

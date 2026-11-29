@@ -1,5 +1,7 @@
 package com.taskmanager.controller;
 
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import com.taskmanager.dto.request.UserUpdateRequest;
 import com.taskmanager.dto.response.ApiResponse;
 import com.taskmanager.dto.response.UserResponse;
@@ -64,7 +66,13 @@ public class UserController {
     @PreAuthorize("hasRole('ADMIN') or #id == authentication.principal.id")
     public ResponseEntity<ApiResponse<UserResponse>> updateUser(
             @PathVariable Long id,
-            @Valid @RequestBody UserUpdateRequest request) {
+            @Valid @RequestBody UserUpdateRequest request,
+            Authentication authentication) {
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+        if (!isAdmin && (request.getRole() != null || request.getIsActive() != null)) {
+            throw new AccessDeniedException("Only an admin can change roles or account status");
+        }
         UserResponse response = userService.updateUser(id, request);
         return ResponseEntity.ok(ApiResponse.success("User updated successfully", response));
     }

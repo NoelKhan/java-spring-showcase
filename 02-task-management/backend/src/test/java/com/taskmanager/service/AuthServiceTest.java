@@ -1,5 +1,6 @@
 package com.taskmanager.service;
 
+import org.mockito.ArgumentCaptor;
 import com.taskmanager.dto.request.LoginRequest;
 import com.taskmanager.dto.request.RegisterRequest;
 import com.taskmanager.dto.response.AuthResponse;
@@ -63,7 +64,6 @@ class AuthServiceTest {
         registerRequest.setEmail("test@example.com");
         registerRequest.setPassword("password123");
         registerRequest.setFullName("Test User");
-        registerRequest.setRole(User.Role.USER);
         
         loginRequest = new LoginRequest();
         loginRequest.setEmail("test@example.com");
@@ -139,5 +139,21 @@ class AuthServiceTest {
         
         verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
         verify(userRepository).save(any(User.class));
+    }
+
+    @Test
+    void register_OnlyTheFirstAccountIsAdmin() {
+        when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
+        when(userRepository.save(any(User.class))).thenReturn(testUser);
+        when(tokenProvider.generateToken(anyString(), any())).thenReturn("jwt-token");
+        when(userRepository.count()).thenReturn(0L, 1L);
+
+        authService.register(registerRequest);
+        authService.register(registerRequest);
+
+        ArgumentCaptor<User> saved = ArgumentCaptor.forClass(User.class);
+        verify(userRepository, times(2)).save(saved.capture());
+        assertThat(saved.getAllValues().get(0).getRole()).isEqualTo(User.Role.ADMIN);
+        assertThat(saved.getAllValues().get(1).getRole()).isEqualTo(User.Role.USER);
     }
 }
