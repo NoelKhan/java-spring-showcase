@@ -4,7 +4,7 @@
 
 **Date:** November 26, 2025  
 **Project:** Java Spring Boot Task Management System  
-**Location:** `Self-made/java-spring-showcase/02-task-management/`
+**Location:** `java-spring-showcase/02-task-management/`
 
 ---
 
@@ -20,6 +20,7 @@
 ```
 
 **Files Verified:**
+
 - ✅ `pom.xml` - Maven configuration
 - ✅ `application.yml` - Spring Boot configuration
 - ✅ `Dockerfile` - Container configuration
@@ -59,6 +60,7 @@
 ```
 
 **Docker Compose Validation Output:**
+
 - Configuration parsed successfully
 - All service dependencies correctly defined
 - Health checks properly configured
@@ -67,6 +69,7 @@
 ### 5. **Entity Class Validation** ✅ PASSED
 
 **User Entity:**
+
 - ✅ Implements UserDetails for Spring Security
 - ✅ Contains all required fields (username, email, password, role)
 - ✅ Has proper JPA annotations
@@ -74,12 +77,14 @@
 - ✅ Lombok annotations for boilerplate reduction
 
 **Project Entity:**
+
 - ✅ Proper One-to-Many relationship with Tasks
 - ✅ Many-to-Many relationship with Users (members)
 - ✅ ProjectStatus enum defined
 - ✅ Audit fields configured
 
 **Task Entity:**
+
 - ✅ Multiple relationships (Project, Assignee, Reporter)
 - ✅ One-to-Many with Comments and Attachments
 - ✅ TaskStatus and TaskPriority enums
@@ -87,6 +92,7 @@
 - ✅ BigDecimal for hours tracking
 
 **Comment & Attachment Entities:**
+
 - ✅ Proper foreign key relationships
 - ✅ Audit fields configured
 - ✅ All necessary fields present
@@ -118,6 +124,7 @@ Solution: Start Docker Desktop application
 ```
 
 **To Start:**
+
 - Open Docker Desktop app
 - Wait for it to start
 - Green icon in menu bar indicates it's running
@@ -137,7 +144,7 @@ brew install maven
 **Run Test:**
 
 ```bash
-cd Self-made/java-spring-showcase/02-task-management/backend
+cd java-spring-showcase/02-task-management/backend
 mvn clean compile
 ```
 
@@ -154,7 +161,7 @@ BUILD SUCCESS
 **Run Test:**
 
 ```bash
-cd Self-made/java-spring-showcase/02-task-management
+cd java-spring-showcase/02-task-management
 docker-compose up -d postgres redis
 ```
 
@@ -214,7 +221,7 @@ PONG
 **Run Test:**
 
 ```bash
-cd Self-made/java-spring-showcase/02-task-management/backend
+cd java-spring-showcase/02-task-management/backend
 mvn clean package -DskipTests
 ```
 
@@ -229,17 +236,17 @@ Target: task-management-backend-1.0.0.jar created
 
 ## 📊 Test Results Summary
 
-| Component | Status | Notes |
-|-----------|--------|-------|
-| Project Structure | ✅ PASS | All files and folders created correctly |
-| Java Installation | ✅ PASS | Java 17 detected and compatible |
-| Source Code Files | ✅ PASS | All 7 entity/config files created |
+| Component            | Status  | Notes                                     |
+| -------------------- | ------- | ----------------------------------------- |
+| Project Structure    | ✅ PASS | All files and folders created correctly   |
+| Java Installation    | ✅ PASS | Java 17 detected and compatible           |
+| Source Code Files    | ✅ PASS | All 7 entity/config files created         |
 | Docker Configuration | ✅ PASS | docker-compose.yml validated successfully |
-| Code Syntax | ✅ PASS | No syntax errors in Java files |
-| Maven Build | ⏸️ SKIP | Maven not installed |
-| Docker Services | ⏸️ SKIP | Docker daemon not running |
-| Database Connection | ⏸️ SKIP | Requires Docker services |
-| Application Startup | ⏸️ SKIP | Requires full build |
+| Code Syntax          | ✅ PASS | No syntax errors in Java files            |
+| Maven Build          | ⏸️ SKIP | Maven not installed                       |
+| Docker Services      | ⏸️ SKIP | Docker daemon not running                 |
+| Database Connection  | ⏸️ SKIP | Requires Docker services                  |
+| Application Startup  | ⏸️ SKIP | Requires full build                       |
 
 **Overall Status:** ✅ **FOUNDATION VERIFIED**
 
@@ -270,7 +277,7 @@ brew install maven
 docker ps
 
 # 4. Start the databases
-cd Self-made/java-spring-showcase/02-task-management
+cd java-spring-showcase/02-task-management
 docker-compose up -d postgres redis
 
 # 5. Compile the code
@@ -296,38 +303,32 @@ mvn test
 ### Immediate (After Testing Setup):
 
 1. **Create Repository Layer** (2 hours)
-
    - UserRepository
    - ProjectRepository
    - TaskRepository
    - CommentRepository
 
 2. **Create Service Layer** (8 hours)
-
    - UserService
    - ProjectService
    - TaskService
    - AuthService
 
 3. **Create Security Configuration** (6 hours)
-
    - SecurityConfig
    - JwtTokenProvider
    - JwtAuthenticationFilter
 
 4. **Create Controllers** (6 hours)
-
    - AuthController
    - UserController
    - ProjectController
    - TaskController
 
 5. **Write Database Migrations** (3 hours)
-
    - Flyway migration scripts
 
 6. **Add Unit Tests** (8 hours)
-
    - Service tests
    - Controller tests
    - Integration tests

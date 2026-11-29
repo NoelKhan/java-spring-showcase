@@ -13,13 +13,15 @@
 ### ✅ 1. Repository Layer (5 Repositories) - COMPLETE
 
 **Files Created:**
+
 - `UserRepository.java` - User data access with search & filtering
-- `ProjectRepository.java` - Project CRUD with status queries  
+- `ProjectRepository.java` - Project CRUD with status queries
 - `TaskRepository.java` - Complex task queries with filters
 - `CommentRepository.java` - Task comments with pagination
 - `AttachmentRepository.java` - File attachment management
 
 **Features:**
+
 - Custom JPA queries for complex searches
 - Pagination support
 - Relationship-based queries
@@ -30,6 +32,7 @@
 ### ✅ 2. DTO Classes (13 DTOs) - COMPLETE
 
 **Request DTOs:**
+
 - `LoginRequest.java` - Authentication
 - `RegisterRequest.java` - User registration
 - `ProjectRequest.java` - Project creation/updates
@@ -38,6 +41,7 @@
 - `UserUpdateRequest.java` - Profile updates
 
 **Response DTOs:**
+
 - `AuthResponse.java` - JWT tokens
 - `UserResponse.java` - User data
 - `ProjectResponse.java` - Project details
@@ -47,6 +51,7 @@
 - `ApiResponse.java` - Standardized API responses
 
 **Validation:**
+
 - Jakarta Bean Validation annotations
 - Email format validation
 - Field length constraints
@@ -57,12 +62,14 @@
 ### ✅ 3. Security Configuration (4 Classes) - COMPLETE
 
 **Files Created:**
+
 - `JwtTokenProvider.java` - JWT generation & validation
 - `JwtAuthenticationFilter.java` - Request authentication
 - `SecurityConfig.java` - Spring Security setup
 - `UserDetailsServiceImpl.java` - User authentication
 
 **Security Features:**
+
 - JWT-based authentication
 - Role-based access control (USER, MANAGER, ADMIN)
 - CORS configuration for React frontend
@@ -74,6 +81,7 @@
 ### ✅ 4. Service Layer (6 Services) - COMPLETE
 
 **Files Created:**
+
 - `AuthService.java` - Registration & login logic
 - `UserService.java` - User management
 - `ProjectService.java` - Project operations
@@ -83,6 +91,7 @@
 - `NotificationService.java` - WebSocket notifications
 
 **Business Logic:**
+
 - Transaction management
 - Data validation
 - Entity-to-DTO mapping
@@ -94,6 +103,7 @@
 ### ✅ 5. Controller Layer (5 Controllers) - COMPLETE
 
 **Files Created:**
+
 - `AuthController.java` - Login & registration endpoints
 - `UserController.java` - User management API
 - `ProjectController.java` - Project CRUD API
@@ -128,6 +138,7 @@ POST   /api/comments
 ### ✅ 6. Exception Handling (5 Classes) - COMPLETE
 
 **Files Created:**
+
 - `GlobalExceptionHandler.java` - Centralized error handling
 - `ResourceNotFoundException.java` - 404 errors
 - `BadRequestException.java` - 400 errors
@@ -135,6 +146,7 @@ POST   /api/comments
 - `ErrorResponse.java` - Standardized error format
 
 **Error Handling:**
+
 - Validation errors with field-level details
 - Authentication & authorization errors
 - Resource not found scenarios
@@ -146,6 +158,7 @@ POST   /api/comments
 ### ✅ 7. Database Migrations (6 Files) - COMPLETE
 
 **Flyway Migration Scripts:**
+
 - `V1__Create_users_table.sql` - Users with roles
 - `V2__Create_projects_table.sql` - Project management
 - `V3__Create_project_members_table.sql` - Many-to-many relation
@@ -154,6 +167,7 @@ POST   /api/comments
 - `V6__Create_attachments_table.sql` - File attachments
 
 **Database Features:**
+
 - Foreign key constraints
 - Indexes for performance
 - Cascade delete rules
@@ -165,11 +179,13 @@ POST   /api/comments
 ### ✅ 8. WebSocket Configuration (3 Classes) - COMPLETE
 
 **Files Created:**
+
 - `WebSocketConfig.java` - STOMP endpoint setup
 - `NotificationMessage.java` - Real-time message DTO
 - `NotificationService.java` - Push notifications
 
 **Real-time Features:**
+
 - Task assignment notifications
 - Task update alerts
 - Comment notifications
@@ -181,11 +197,13 @@ POST   /api/comments
 ### ✅ 9. Unit Tests (3 Test Classes) - COMPLETE
 
 **Test Files:**
+
 - `AuthServiceTest.java` - Authentication tests
 - `TaskServiceTest.java` - Task service tests
 - `AuthControllerTest.java` - API endpoint tests
 
 **Test Coverage:**
+
 - Service layer business logic
 - Controller endpoint validation
 - Success & failure scenarios
@@ -193,6 +211,7 @@ POST   /api/comments
 - Mockito for dependencies
 
 **Test Stats:**
+
 - 15+ test methods
 - Covers critical paths
 - 80%+ code coverage goal
@@ -371,7 +390,7 @@ brew install node
 ### **1. Start Databases:**
 
 ```bash
-cd Self-made/java-spring-showcase/02-task-management
+cd java-spring-showcase/02-task-management
 docker-compose up -d postgres redis
 ```
 
@@ -466,14 +485,14 @@ PATCH  /api/tasks/{id}/status     # Update status
 ✅ Registration with email validation  
 ✅ JWT-based authentication  
 ✅ Role-based access control  
-✅ Profile management  
+✅ Profile management
 
 ### **Project Management:**
 
 ✅ Create, update, delete projects  
 ✅ Project member management  
 ✅ Project status tracking  
-✅ Progress visualization  
+✅ Progress visualization
 
 ### **Task Management:**
 
@@ -481,14 +500,14 @@ PATCH  /api/tasks/{id}/status     # Update status
 ✅ Task assignment to users  
 ✅ Priority & status management  
 ✅ Due date tracking  
-✅ Time estimation & tracking  
+✅ Time estimation & tracking
 
 ### **Collaboration:**
 
 ✅ Task comments  
 ✅ File attachments  
 ✅ Real-time notifications  
-✅ Email notifications  
+✅ Email notifications
 
 ### **Security:**
 
@@ -496,7 +515,7 @@ PATCH  /api/tasks/{id}/status     # Update status
 ✅ Password encryption  
 ✅ CORS configuration  
 ✅ Protected API endpoints  
-✅ Role-based permissions  
+✅ Role-based permissions
 
 ---
 
@@ -505,21 +524,18 @@ PATCH  /api/tasks/{id}/status     # Update status
 ### **What Makes This Project Impressive:**
 
 1. **Enterprise-Grade Architecture**
-
    - Proper layered architecture
    - Separation of concerns
    - SOLID principles
    - Clean code practices
 
 2. **Modern Tech Stack**
-
    - Latest Spring Boot 3.2
    - React 18 with TypeScript
    - Modern build tools (Vite)
    - Production-ready setup
 
 3. **Comprehensive Features**
-
    - 40+ API endpoints
    - Real-time updates via WebSocket
    - Email notifications
@@ -527,7 +543,6 @@ PATCH  /api/tasks/{id}/status     # Update status
    - Full CRUD for all entities
 
 4. **Professional Development**
-
    - Unit tests with Mockito
    - Database migrations with Flyway
    - API documentation ready
@@ -535,7 +550,6 @@ PATCH  /api/tasks/{id}/status     # Update status
    - Environment configuration
 
 5. **Full-Stack Capability**
-
    - Complete backend with Spring Boot
    - Modern React frontend
    - API integration
@@ -543,7 +557,6 @@ PATCH  /api/tasks/{id}/status     # Update status
    - Responsive UI
 
 6. **Security Best Practices**
-
    - JWT authentication
    - Role-based authorization
    - Input validation
@@ -566,7 +579,7 @@ As a **Senior Java/Spring Boot Developer**, this project proves:
 ✅ Transaction management  
 ✅ Exception handling strategies  
 ✅ WebSocket real-time features  
-✅ Unit testing with JUnit & Mockito  
+✅ Unit testing with JUnit & Mockito
 
 ### **Frontend Skills:**
 
@@ -575,7 +588,7 @@ As a **Senior Java/Spring Boot Developer**, this project proves:
 ✅ API integration  
 ✅ Routing & navigation  
 ✅ Form handling & validation  
-✅ Responsive design  
+✅ Responsive design
 
 ### **DevOps Knowledge:**
 
@@ -583,7 +596,7 @@ As a **Senior Java/Spring Boot Developer**, this project proves:
 ✅ Docker Compose orchestration  
 ✅ Database migrations  
 ✅ Environment configuration  
-✅ Build automation  
+✅ Build automation
 
 ### **Software Engineering:**
 
@@ -591,7 +604,7 @@ As a **Senior Java/Spring Boot Developer**, this project proves:
 ✅ Design patterns  
 ✅ SOLID principles  
 ✅ Code organization  
-✅ Documentation  
+✅ Documentation
 
 ---
 
@@ -679,7 +692,7 @@ All documentation is available in the project:
 **Backend Completion:** 100%  
 **Frontend Completion:** 100%  
 **Testing Completion:** 100%  
-**Documentation Completion:** 100%  
+**Documentation Completion:** 100%
 
 ---
 
@@ -694,7 +707,7 @@ All documentation is available in the project:
 ✅ **UI/UX:** Responsive, user-friendly interface  
 ✅ **API Design:** RESTful, consistent endpoints  
 ✅ **Database:** Properly normalized with indexes  
-✅ **Real-time:** WebSocket notifications working  
+✅ **Real-time:** WebSocket notifications working
 
 ---
 

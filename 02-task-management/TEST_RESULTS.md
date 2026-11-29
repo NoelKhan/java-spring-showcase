@@ -4,7 +4,7 @@
 
 **Date:** November 26, 2025  
 **Project:** Task Management System  
-**Location:** `Self-made/java-spring-showcase/02-task-management/`
+**Location:** `java-spring-showcase/02-task-management/`
 
 ---
 
@@ -154,14 +154,13 @@ Overall Status: ✅ PASS (90% - Excellent!)
    ```
 
 2. **Start Docker Desktop** (1 minute)
-
    - Open Docker Desktop app
    - Wait for green indicator
 
 3. **Start Databases** (2 minutes)
 
    ```bash
-   cd Self-made/java-spring-showcase/02-task-management
+   cd java-spring-showcase/02-task-management
    docker-compose up -d postgres redis
    ```
 
@@ -173,7 +172,6 @@ Overall Status: ✅ PASS (90% - Excellent!)
    ```
 
 5. **Start Development** (ongoing)
-
    - Create repositories
    - Build services
    - Implement controllers
@@ -182,17 +180,17 @@ Overall Status: ✅ PASS (90% - Excellent!)
 
 ## 📊 Project Status
 
-| Component | Progress | Status |
-|-----------|----------|--------|
-| **Documentation** | 100% | ✅ Complete |
-| **Project Setup** | 100% | ✅ Complete |
-| **Configuration** | 100% | ✅ Complete |
-| **Entity Classes** | 100% | ✅ Complete |
-| **Repositories** | 0% | 🔧 Not Started |
-| **Services** | 0% | 🔧 Not Started |
-| **Controllers** | 0% | 🔧 Not Started |
-| **Security** | 0% | 🔧 Not Started |
-| **Frontend** | 0% | 🔧 Not Started |
+| Component          | Progress | Status         |
+| ------------------ | -------- | -------------- |
+| **Documentation**  | 100%     | ✅ Complete    |
+| **Project Setup**  | 100%     | ✅ Complete    |
+| **Configuration**  | 100%     | ✅ Complete    |
+| **Entity Classes** | 100%     | ✅ Complete    |
+| **Repositories**   | 0%       | 🔧 Not Started |
+| **Services**       | 0%       | 🔧 Not Started |
+| **Controllers**    | 0%       | 🔧 Not Started |
+| **Security**       | 0%       | 🔧 Not Started |
+| **Frontend**       | 0%       | 🔧 Not Started |
 
 **Overall:** 15% Complete
 
@@ -203,20 +201,17 @@ Overall Status: ✅ PASS (90% - Excellent!)
 ### What Makes This Project Impressive:
 
 1. **Enterprise-Grade Setup**
-
    - Spring Boot 3.2.0 (latest)
    - Proper multi-layered architecture
    - Production-ready configuration
 
 2. **Modern Technology Stack**
-
    - PostgreSQL for data persistence
    - Redis for caching
    - JWT for authentication
    - WebSocket for real-time features
 
 3. **Best Practices**
-
    - JPA auditing enabled
    - Lombok for clean code
    - MapStruct for DTO mapping
@@ -224,14 +219,12 @@ Overall Status: ✅ PASS (90% - Excellent!)
    - Docker for containerization
 
 4. **Comprehensive Documentation**
-
    - Main README with all applications
    - Detailed project guide
    - Test reports
    - Verification scripts
 
 5. **Scalable Design**
-
    - Proper entity relationships
    - Separation of concerns
    - Ready for microservices evolution
