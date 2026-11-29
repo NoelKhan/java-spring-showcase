@@ -1,274 +1,125 @@
-# Task Management System - Full-Stack Application
+# Task Management System
 
-A comprehensive task management application built with Spring Boot and React, demonstrating full CRUD operations, real-time updates, and modern security practices.
+A Spring Boot REST API with a React front end for managing projects, tasks and comments.
 
-## 🎯 Project Overview
+## Features
 
-This is a production-ready task management system that allows teams to collaborate on projects, assign tasks, track progress, and communicate in real-time.
+- Register and log in with JWT; passwords hashed with BCrypt
+- Roles: users work on tasks, managers create and edit projects, admins can delete them.
+  The first account to register is the admin; everyone after is a user until an admin
+  changes their role (`PUT /api/users/{id}`)
+- Projects with members; tasks with status, priority, assignee, due date and tags
+- Comments on tasks; search and filtering by status, priority, assignee and overdue
+- Flyway database migrations, Actuator health and metrics, OpenAPI docs
 
-## 🏗️ Architecture
+Not finished: file attachments (the table and entity exist, there is no upload endpoint),
+live updates (the back end has a WebSocket endpoint the front end doesn't use yet) and
+Redis caching (configured, not used).
 
-```
-┌─────────────────┐         ┌─────────────────┐
-│                 │         │                 │
-│  React Frontend │────────▶│  Spring Boot    │
-│   (TypeScript)  │  REST   │    Backend      │
-│                 │  API    │                 │
-└─────────────────┘         └────────┬────────┘
-                                     │
-                    ┌────────────────┼────────────────┐
-                    │                │                │
-              ┌─────▼─────┐   ┌────▼─────┐   ┌─────▼─────┐
-              │           │   │          │   │           │
-              │PostgreSQL │   │  Redis   │   │ WebSocket │
-              │           │   │  Cache   │   │           │
-              └───────────┘   └──────────┘   └───────────┘
-```
+## Stack
 
-## 📋 Features
+- **Back end:** Java 21, Spring Boot 3.5 (Web, Security, Data JPA, Validation, WebSocket,
+  Mail, Actuator), PostgreSQL, Flyway, JJWT, MapStruct, Lombok, Maven
+- **Front end:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS, Axios
+- **Local setup:** Docker Compose (PostgreSQL, Redis, API, nginx-served front end)
 
-### User Management
-
-- ✅ User registration and login
-- ✅ JWT-based authentication
-- ✅ Role-based access control (Admin, Manager, User)
-- ✅ User profile management
-- ✅ Password reset functionality
-
-### Task Management
-
-- ✅ Create, read, update, delete tasks
-- ✅ Assign tasks to users
-- ✅ Set priorities (High, Medium, Low)
-- ✅ Task status tracking (To Do, In Progress, Done)
-- ✅ Due dates and reminders
-- ✅ Task categories/labels
-- ✅ File attachments
-- ✅ Task comments and discussions
-
-### Project Management
-
-- ✅ Create and manage projects
-- ✅ Project members and roles
-- ✅ Project dashboard
-- ✅ Progress tracking
-- ✅ Timeline view
-
-### Real-time Features
-
-- ✅ Live task updates via WebSocket
-- ✅ Real-time notifications
-- ✅ Online user presence
-- ✅ Collaborative editing indicators
-
-### Search & Filter
-
-- ✅ Advanced task search
-- ✅ Filter by status, priority, assignee
-- ✅ Sort by various criteria
-- ✅ Saved filters
-
-### Analytics
-
-- ✅ Task completion statistics
-- ✅ User productivity metrics
-- ✅ Project progress charts
-- ✅ Time tracking
-
-## 🛠️ Technology Stack
-
-### Backend
-
-- **Java 17**
-- **Spring Boot 3.2.0**
-- **Spring Security + JWT**
-- **Spring Data JPA**
-- **Spring WebSocket**
-- **PostgreSQL**
-- **Redis** (caching)
-- **Lombok**
-- **MapStruct** (DTO mapping)
-- **Maven**
-
-### Frontend
-
-- **React 18**
-- **TypeScript**
-- **Vite**
-- **React Router v6**
-- **Axios** (HTTP client)
-- **Socket.io-client** (WebSocket)
-- **React Query** (state management)
-- **Tailwind CSS**
-- **Shadcn UI** (components)
-- **React Hook Form** (forms)
-- **Zod** (validation)
-
-### DevOps
-
-- **Docker & Docker Compose**
-- **GitHub Actions** (CI/CD)
-- **Nginx** (reverse proxy)
-
-## 📁 Project Structure
-
-```
-02-task-management/
-├── backend/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/taskmanager/
-│   │   │   │   ├── config/           # Configuration classes
-│   │   │   │   ├── controller/       # REST controllers
-│   │   │   │   ├── dto/             # Data Transfer Objects
-│   │   │   │   ├── entity/          # JPA entities
-│   │   │   │   ├── repository/      # Spring Data repositories
-│   │   │   │   ├── service/         # Business logic
-│   │   │   │   ├── security/        # Security configuration
-│   │   │   │   ├── websocket/       # WebSocket handlers
-│   │   │   │   ├── exception/       # Custom exceptions
-│   │   │   │   └── util/            # Utility classes
-│   │   │   └── resources/
-│   │   │       ├── application.yml
-│   │   │       └── db/migration/    # Flyway migrations
-│   │   └── test/                    # Unit & integration tests
-│   ├── pom.xml
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/              # React components
-│   │   ├── pages/                   # Page components
-│   │   ├── services/                # API services
-│   │   ├── hooks/                   # Custom hooks
-│   │   ├── context/                 # React context
-│   │   ├── utils/                   # Utility functions
-│   │   ├── types/                   # TypeScript types
-│   │   └── App.tsx
-│   ├── package.json
-│   └── Dockerfile
-│
-├── docker-compose.yml
-├── .env.example
-└── README.md
-```
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Java 17 or higher
-- Node.js 18 or higher
-- Docker & Docker Compose
-- PostgreSQL (or use Docker)
-- Redis (or use Docker)
-
-### Using Docker Compose (Recommended)
+## Run it with Docker Compose
 
 ```bash
-# Clone and navigate
-cd java-spring-showcase/02-task-management
-
-# Copy environment file
 cp .env.example .env
-
-# Start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
+docker compose up --build
 ```
 
-Application will be available at:
+- Front end: http://localhost:3000
+- API: http://localhost:8080
+- API docs: http://localhost:8080/swagger-ui.html
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8080
-- API Docs: http://localhost:8080/swagger-ui.html
+## Run it without Docker
 
-### Manual Setup
-
-#### Backend Setup
+PostgreSQL and Redis need to be running, and `DB_PASSWORD` must be set.
 
 ```bash
-cd backend
-
-# Build the project
-./mvnw clean install
-
-# Run the application
-./mvnw spring-boot:run
+cd backend && DB_PASSWORD=password mvn spring-boot:run
 ```
-
-#### Frontend Setup
 
 ```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+cd frontend && npm ci && npm run dev
 ```
 
-## 📚 API Documentation
+The front end reads the API address from `VITE_API_BASE_URL` (default `http://localhost:8080/api`).
+Other settings, with their defaults, are in `backend/src/main/resources/application.yml`.
 
-### Authentication Endpoints
+## API
 
-```
-POST   /api/auth/register          - Register new user
-POST   /api/auth/login             - Login
-POST   /api/auth/refresh           - Refresh token
-POST   /api/auth/logout            - Logout
-POST   /api/auth/forgot-password   - Request password reset
-POST   /api/auth/reset-password    - Reset password
-```
-
-### User Endpoints
+### Auth
 
 ```
-GET    /api/users                  - Get all users (admin)
-GET    /api/users/{id}             - Get user by ID
-PUT    /api/users/{id}             - Update user
-DELETE /api/users/{id}             - Delete user (admin)
-GET    /api/users/me               - Get current user
-PUT    /api/users/me/profile       - Update profile
-PUT    /api/users/me/password      - Change password
+POST   /api/auth/register
+POST   /api/auth/login
 ```
 
-### Project Endpoints
+### Comment
 
 ```
-GET    /api/projects               - Get all projects
-POST   /api/projects               - Create project
-GET    /api/projects/{id}          - Get project by ID
-PUT    /api/projects/{id}          - Update project
-DELETE /api/projects/{id}          - Delete project
-POST   /api/projects/{id}/members  - Add member
-DELETE /api/projects/{id}/members/{userId} - Remove member
+POST   /api/comments
+GET    /api/comments/{id}
+GET    /api/comments/task/{taskId}
+GET    /api/comments/author/{authorId}
+GET    /api/comments/task/{taskId}/recent
+PUT    /api/comments/{id}
+DELETE /api/comments/{id}
 ```
 
-### Task Endpoints
+### Project
 
 ```
-GET    /api/tasks                  - Get all tasks (with filters)
-POST   /api/tasks                  - Create task
-GET    /api/tasks/{id}             - Get task by ID
-PUT    /api/tasks/{id}             - Update task
-DELETE /api/tasks/{id}             - Delete task
-POST   /api/tasks/{id}/assign      - Assign task
-POST   /api/tasks/{id}/comments    - Add comment
-GET    /api/tasks/{id}/comments    - Get comments
-POST   /api/tasks/{id}/attachments - Upload attachment
+POST   /api/projects
+GET    /api/projects/{id}
+GET    /api/projects
+GET    /api/projects/user/{userId}
+GET    /api/projects/owner/{ownerId}
+GET    /api/projects/my-projects
+GET    /api/projects/status/{status}
+GET    /api/projects/search
+GET    /api/projects/overdue
+PUT    /api/projects/{id}
+DELETE /api/projects/{id}
+POST   /api/projects/{projectId}/members/{userId}
+DELETE /api/projects/{projectId}/members/{userId}
 ```
 
-### Analytics Endpoints
+### Task
 
 ```
-GET    /api/analytics/dashboard     - Dashboard stats
-GET    /api/analytics/tasks/status  - Tasks by status
-GET    /api/analytics/tasks/priority - Tasks by priority
-GET    /api/analytics/user-productivity - User stats
+POST   /api/tasks
+GET    /api/tasks/{id}
+GET    /api/tasks
+GET    /api/tasks/project/{projectId}
+GET    /api/tasks/assignee/{assigneeId}
+GET    /api/tasks/my-tasks
+GET    /api/tasks/status/{status}
+GET    /api/tasks/priority/{priority}
+GET    /api/tasks/overdue
+GET    /api/tasks/search
+PUT    /api/tasks/{id}
+PATCH  /api/tasks/{id}/status
+PATCH  /api/tasks/{taskId}/assign/{assigneeId}
+DELETE /api/tasks/{id}
+GET    /api/tasks/stats/active-count
+```
+
+### User
+
+```
+GET    /api/users/me
+GET    /api/users/{id}
+GET    /api/users
+GET    /api/users/active
+GET    /api/users/search
+GET    /api/users/project/{projectId}
+PUT    /api/users/{id}
+DELETE /api/users/{id}
+GET    /api/users/stats/active-count
 ```
 
 ## 🗄️ Database Schema
@@ -341,126 +192,16 @@ CREATE TABLE project_members (
 );
 ```
 
-## 🔒 Security Features
-
-- **JWT Authentication** - Stateless authentication
-- **Role-Based Access Control** - Admin, Manager, User roles
-- **Password Encryption** - BCrypt hashing
-- **CORS Configuration** - Controlled cross-origin requests
-- **SQL Injection Prevention** - Parameterized queries
-- **XSS Protection** - Content security policies
-- **Rate Limiting** - Prevent abuse
-- **HTTPS** - Encrypted communication (production)
-
-## 🧪 Testing
+## Tests
 
 ```bash
-# Backend tests
-cd backend
-./mvnw test
-
-# Frontend tests
-cd frontend
-npm run test
-
-# E2E tests
-npm run test:e2e
-
-# Code coverage
-./mvnw test jacoco:report
+cd backend && mvn verify
 ```
-
-## 📊 Performance
-
-- **Caching** - Redis for frequently accessed data
-- **Database Indexing** - Optimized queries
-- **Connection Pooling** - Efficient DB connections
-- **Lazy Loading** - React code splitting
-- **Compression** - Gzip compression
-
-## 🚢 Deployment
-
-### Deploy to AWS
 
 ```bash
-# Build Docker images
-docker build -t task-manager-backend ./backend
-docker build -t task-manager-frontend ./frontend
-
-# Push to ECR
-aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin <account>.dkr.ecr.us-east-1.amazonaws.com
-docker push <account>.dkr.ecr.us-east-1.amazonaws.com/task-manager-backend
-docker push <account>.dkr.ecr.us-east-1.amazonaws.com/task-manager-frontend
-
-# Deploy to ECS/EKS
-# (Use your deployment configuration)
+cd frontend && npm run lint && npm run build
 ```
 
-## 📝 Environment Variables
+## License
 
-### Backend (.env)
-
-```properties
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=taskmanager
-DB_USERNAME=postgres
-DB_PASSWORD=password
-
-# Redis
-REDIS_HOST=localhost
-REDIS_PORT=6379
-
-# JWT
-JWT_SECRET=your-secret-key
-JWT_EXPIRATION=86400000
-
-# Email (optional)
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your-email
-MAIL_PASSWORD=your-password
-```
-
-### Frontend (.env)
-
-```properties
-VITE_API_URL=http://localhost:8080/api
-VITE_WS_URL=ws://localhost:8080/ws
-```
-
-## 🎨 Screenshots
-
-(Add screenshots here after building)
-
-## 📖 Additional Resources
-
-- [Spring Boot Documentation](https://spring.io/projects/spring-boot)
-- [React Documentation](https://react.dev)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
-- [JWT.io](https://jwt.io/)
-
-## 🤝 Contributing
-
-This is a learning project. Feel free to:
-
-- Add new features
-- Improve performance
-- Fix bugs
-- Enhance documentation
-
-## 📄 License
-
-MIT License - free to use for learning and portfolio purposes
-
----
-
-**Status:** Ready to build  
-**Estimated Time:** 1-2 weeks  
-**Complexity:** Intermediate  
-**Portfolio Ready:** ✅ Yes
-
----
-
-Let's build this! 🚀
+MIT

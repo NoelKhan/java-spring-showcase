@@ -174,5 +174,5 @@ else
 fi
 
 echo ""
-echo "📚 For more details, see TEST_REPORT.md"
+echo "📚 For more details, see README.md"
 echo ""

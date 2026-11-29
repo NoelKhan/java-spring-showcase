@@ -29,7 +29,7 @@ def menu():
         clear_screen()
         print_header()
         print("\n1. Explore Task Management Project")
-        print("2. View Project Summary")
+        print("2. View README")
         print("0. Back to Main Menu")
 
         choice = input("\nEnter choice: ")
@@ -37,8 +37,8 @@ def menu():
         if choice == "1":
             list_tasks()
         elif choice == "2":
-            if os.path.exists("PROJECT_SUMMARY.md"):
-                with open("PROJECT_SUMMARY.md", "r") as f:
+            if os.path.exists("README.md"):
+                with open("README.md", "r") as f:
                     print(f.read())
             input("\n[PRESS ENTER TO CONTINUE]")
         elif choice == "0":

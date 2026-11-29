@@ -32,3 +32,12 @@ jobs:
           java-version: 21
           cache: maven
       - run: bash .github/scripts/check-project.sh
+
+  compose:
+    name: Docker Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/scripts/smoke.sh
