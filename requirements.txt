@@ -8,7 +8,7 @@ pytest>=7.4.4
 requests>=2.34.2
 
 #Data validation
-pyyaml>=6.0.4
+pyyaml>=6.0.5
 
 #Utilities
-python-dotenv>=1.2.4
+python-dotenv>=1.2.5
